@@ -1,3 +1,86 @@
-Welcome to the telegrambot-lib wiki!
+## Getting Started
 
-Testing...move most of the readme examples here?
+Get started using the `telegrambot-lib`.
+
+### Adding Dependencies
+
+See the `telegrambot-lib` [Clojars page][clojars] for details on adding this library to projects for Leiningen, Boot,
+and CLI/deps.edn.
+
+You will also need to provide your favorite JSON mapper library as an explicit project dependency or just make sure
+you already have one in the classpath of your project (which is usually the case when you are building a web app).
+
+The following JSON mappers are currently supported:
+
+- `["cheshire"]`
+- `["metosin/jsonista"]`
+- `["org.clojure/data.json"]`
+
+So, with Leiningen you'll end up with these two entries in the project dependencies:
+
+```clojure
+[telegrambot-lib "1.0.0"]
+[cheshire "5.10.1"]
+```
+
+- **Note**: The above version numbers are an example and may not be the latest. See each project's github or clojars page.
+
+### Requiring the Library
+
+In the REPL:
+
+```clojure
+(require '[telegrambot-lib.core :as tbot])
+```
+
+In your application codebase:
+
+```clojure
+(ns my-app.core
+  (:require [telegrambot-lib.core :as tbot]))
+```
+
+### Using the Library
+
+Pre-Reqs:
+
+- You have [created a Telegram bot](https://core.telegram.org/bots#3-how-do-i-create-a-bot) and received an auth token.
+- The library is added as a project dependency.
+- The library is required as indicated above, with a `tbot` alias for the `core` namespace.
+
+The Bot API auth token can be passed to the bot instance by either:
+
+- **Environment variable** —
+  the lib will look for `bot-token` or `BOT_TOKEN` vars in the environment.
+
+  ```clojure
+  (def mybot (tbot/create))
+  ```
+
+or
+
+- **Function argument** —
+  for the `create` function which has a dedicated optional second parameter.
+
+  ```clojure
+  (def mybot (tbot/create my-token))
+  ```
+
+Verify your bot instance is working by firing the [`getMe`](https://core.telegram.org/bots/api/#getme)
+Bot API method call, which is now as simple as calling the `get-me` function.
+
+```clojure
+(tbot/get-me mybot)
+=>
+{:ok true,
+ :result {:id 123,
+          :is_bot true,
+          :first_name "mybot",
+          :username "my_roboto",
+          :can_join_groups true,
+          :can_read_all_group_messages false,
+          :supports_inline_queries false}}
+```
+
+<!-- Named page links below: /-->
+[clojars]: https://clojars.org/telegrambot-lib

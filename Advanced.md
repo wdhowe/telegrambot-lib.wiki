@@ -1,4 +1,4 @@
-### Error Handling
+## Error Handling
 
 The library signals unsuccessful Bot API requests and other arbitrary errors during the Bot API calls.
 
@@ -29,7 +29,7 @@ The usual choices are:
 > there is no sense in re-throwing exceptions. See the next section for details on how to make
 > an async Telegram Bot API request with the `telegrambot-lib`.
 
-### Making Asynchronous Calls
+## Making Asynchronous Calls
 
 Basically, you have to pass an `:async true` parameter along the bot instance to make any function end up
 with firing an asynchronous request. The only difference is that the function returns immediately, with a

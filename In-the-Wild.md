@@ -1,4 +1,4 @@
-Bots/applications using the telegrambot-lib:
+Bots/applications using telegrambot-lib:
 
 * https://github.com/wdhowe/lemme-know-bot
 

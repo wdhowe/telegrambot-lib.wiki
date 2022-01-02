@@ -1,4 +1,4 @@
-### Bot Prep
+## Bot Prep
 
 In the Telegram client:
 
@@ -41,7 +41,7 @@ For instance, this is what the `get-updates` function can return when called wit
 In this case, since we are in a private chat with the bot, the sender (the `message` > `from` > `id`)
 is either the bot itself or the same as the message chat (the `message` > `chat` > `id`).
 
-### Sending a Message into a Chat
+## Sending a Message into a Chat
 
 Send your message to the target `chat_id` in any of the ways [described above](#functions-contract).
 

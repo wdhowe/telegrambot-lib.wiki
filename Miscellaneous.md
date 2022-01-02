@@ -1,10 +1,10 @@
-### Logging
+## Logging
 
 This library uses the [org.clojure/tools.logging](https://github.com/clojure/tools.logging), a standard facade library, for logging purposes.
 Thus, any logger implementation you pick for your project is supported, and all the logs from the `telegrambot-lib`
 will be redirected to it.
 
-### Version Conflicts
+## Version Conflicts
 
 The `telegrambot-lib` depends on a particular version of the `clj-http` library (which itself implicitly depends on a
 particular JSON mapper version) that is known to cause version conflicts in end user projects from time to time.

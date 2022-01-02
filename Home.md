@@ -2,7 +2,7 @@
 
 Get started using the `telegrambot-lib`.
 
-### Adding Dependencies
+## Adding Dependencies
 
 See the `telegrambot-lib` [Clojars page][clojars] for details on adding this library to projects for Leiningen, Boot,
 and CLI/deps.edn.
@@ -25,7 +25,7 @@ So, with Leiningen you'll end up with these two entries in the project dependenc
 
 - **Note**: The above version numbers are an example and may not be the latest. See each project's github or clojars page.
 
-### Requiring the Library
+## Requiring the Library
 
 In the REPL:
 
@@ -40,7 +40,7 @@ In your application codebase:
   (:require [telegrambot-lib.core :as tbot]))
 ```
 
-### Using the Library
+## Using the Library
 
 Pre-Reqs:
 

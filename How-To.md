@@ -13,7 +13,7 @@ On the side of your bot:
 
 [//]: # (TODO: Add an exemplary code snippet on how to do updates long-polling?)
 
-### Determining the Chat and User
+## Determining the Chat and User
 
 Recent updates (messages, inline queries, etc.) are returned from the server along with the `chat` information.
 

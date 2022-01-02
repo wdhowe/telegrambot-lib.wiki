@@ -1,3 +1,5 @@
+### Bot Prep
+
 In the Telegram client:
 
 - Add your bot to a group chat/channel or message it directly, in a private chat.

@@ -51,7 +51,9 @@ Pre-Reqs:
 The Bot API auth token can be passed to the bot instance by either:
 
 - **Environment variable** —
-  the lib will look for `bot-token` or `BOT_TOKEN` vars in the environment.
+  The lib will look for `BOT_TOKEN` in the environment. \
+  The token could be in project.clj, profiles.clj or an environment variable. \
+  See [environ](https://github.com/weavejester/environ#usage) for more details.
 
   ```clojure
   (def mybot (tbot/create))
@@ -60,7 +62,7 @@ The Bot API auth token can be passed to the bot instance by either:
 or
 
 - **Function argument** —
-  for the `create` function which has a dedicated optional second parameter.
+  The `create` function has an optional parameter to pass an auth token.
 
   ```clojure
   (def mybot (tbot/create my-token))

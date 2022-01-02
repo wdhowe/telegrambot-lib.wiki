@@ -3,7 +3,7 @@ All of the Telegram Bot API methods are represented by functions of the `telegra
 Find the list of the available functions with their parameters in the
 [namespace documentation](https://cljdoc.org/d/telegrambot-lib/telegrambot-lib/CURRENT/api/telegrambot-lib.core).
 
-### Functions Contract
+## Functions Contract
 
 All library functions expect the bot instance as their first argument.
 
@@ -41,7 +41,7 @@ Required function parameters are named to match the Telegram Bot API method para
 Refer to the function docstrings or the [Telegram Bot API documentation](https://core.telegram.org/bots/api)
 for the exact names and a complete list of valid `optional` parameters.
 
-### Generic Function Call
+## Generic Function Call
 
 Additionally, there is a generic `call` function that may be used to send a request to any Bot API endpoint.
 This will come in handy in the rare case when the Telegram Bot API already provides some method that this library

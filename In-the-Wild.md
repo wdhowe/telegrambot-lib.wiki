@@ -4,4 +4,4 @@ Bots/applications using telegrambot-lib:
 
 ***
 
-Want to get added to the list? Let me know via **[issue](https://github.com/wdhowe/telegrambot-lib/issues)** or **[pull request](https://github.com/wdhowe/telegrambot-lib/pulls)**.
+Want to get added to the list? Let me know via an **[issue](https://github.com/wdhowe/telegrambot-lib/issues)**.

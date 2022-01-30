@@ -43,7 +43,7 @@ is either the bot itself or the same as the message chat (the `message` > `chat`
 
 ## Sending a Message into a Chat
 
-Send your message to the target `chat_id` in any of the ways [described above](#functions-contract).
+Send your message to the target `chat_id`. Details on the different [parameter options here](https://github.com/wdhowe/telegrambot-lib/wiki/Available-Functions#functions-contract).
 
 ```clojure
 ;; Option 1: send all `content` as a map

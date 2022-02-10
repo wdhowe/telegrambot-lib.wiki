@@ -18,7 +18,7 @@ Here is an example of what a polling function could look like:
 
 ```clojure
 (def config
-  {:timeout 10})
+  {:timeout 10}) ;the bot api timeout is in seconds
 
 (defn poll-updates
   "Long poll for recent chat messages from Telegram."
@@ -43,6 +43,16 @@ When using the poll method of getting updates, you would probably have some sort
 That could look something like this:
 
 ```clojure
+(def config
+  {:sleep 10000}) ;thread/sleep is in milliseconds
+
+(defonce update-id (atom nil))
+
+(defn set-id!
+  "Sets the update id to process next as the the passed in `id`."
+  [id]
+  (reset! update-id id))
+
 (defn app
   "Retrieve and process chat messages."
   [bot]
@@ -50,20 +60,21 @@ That could look something like this:
 
   (loop []
     (log/debug "checking for chat updates.")
-    (let [updates (poll-updates bot @status/update-id)
-          messages (fields/chat-results updates)]
+    (let [updates (poll-updates bot @update-id)
+          messages (:result updates)]
 
       ;; Check all messages, if any, for commands/keywords.
       (doseq [msg messages]
-        (handle-msg bot msg)
+        ;(some-handle-msg-fn bot msg) ; your fn that decides what to do with each message.
+
         ;; Increment the next update-id to process.
         (-> msg
-            (fields/update-id)
-            (inc)
-            (status/set-id!)))
+            :update_id
+            inc
+            set-id!))
 
       ;; Wait a while before checking for updates again.
-      (Thread/sleep (:sleep cfg/config)))
+      (Thread/sleep (:sleep config)))
     (recur)))
 ```
 

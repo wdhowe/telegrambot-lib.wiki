@@ -10,8 +10,6 @@ On the side of your bot:
 
 - The bot can [get updates](https://core.telegram.org/bots/api/#getting-updates) either via [long polling](https://core.telegram.org/bots/api/#getupdates) or a [webhook](https://core.telegram.org/bots/api/#setwebhook).
 
-[//]: # (TODO: Add an exemplary code snippet on how to do updates long-polling?)
-
 ## Long Polling
 
 Long polling is simply checking for new updates from the telegram bot servers every so often.
@@ -19,18 +17,20 @@ Long polling is simply checking for new updates from the telegram bot servers ev
 Here is an example of what a polling function could look like:
 
 ```clojure
+(def config
+  {:timeout 10})
+
 (defn poll-updates
   "Long poll for recent chat messages from Telegram."
   ([bot]
    (poll-updates bot nil))
 
   ([bot offset]
-   (try
-     (tbot/get-updates bot {:offset offset
-                            :timeout (:timeout cfg/config)})
-
-     (catch Exception e
-       (log/error "tbot/get-updates exception:" e)))))
+   (let [resp (tbot/get-updates bot {:offset offset
+                                     :timeout (:timeout config)})]
+     (if (contains? resp :error)
+       (log/error "tbot/get-updates error:" (:error resp))
+       resp))))
 ```
 
 When using the poll method of getting updates, you would probably have some sort of application loop.

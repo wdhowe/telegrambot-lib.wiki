@@ -19,7 +19,7 @@ The following JSON mappers are currently supported:
 So, with Leiningen you'll end up with these two entries in the project dependencies:
 
 ```clojure
-[telegrambot-lib "2.0.0"]
+[telegrambot-lib "2.3.0"]
 [cheshire "5.10.1"]
 ```
 
@@ -47,6 +47,7 @@ Pre-Reqs:
 - You have [created a Telegram bot](https://core.telegram.org/bots#3-how-do-i-create-a-bot) and received an auth token.
 - The library is added as a project dependency.
 - The library is required as indicated above, with a `tbot` alias for the `core` namespace.
+  - Note: The `tbot` alias is only important for following the example code in the wiki.
 
 The Bot API auth token can be passed to the bot instance by either:
 

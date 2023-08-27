@@ -43,8 +43,8 @@ Here's how such a call may look like:
                    {:chat_id 280000000 :text "Drop-and-run!"})
 
 ;; Option 2: use a global/shared bot instance for all asynchronous requests
-(def my-async-bot (-> (tbot/create)
-                      (assoc :async true)))
+(def my-async-bot (tbot/create {:async true}))
+
 (tbot/send-message my-async-bot 280000000 "Drop-and-run!")
 ```
 

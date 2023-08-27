@@ -62,11 +62,22 @@ The Bot API auth token can be passed to the bot instance by either:
 
 or
 
-- **Function argument** —
+- **Function argument - simple value** —
   The `create` function has an optional parameter to pass an auth token.
 
   ```clojure
   (def mybot (tbot/create my-token))
+  ```
+
+or
+
+- **Function argument - map** —
+  The `create` function has an optional parameter to pass a map of config values.
+
+  The advantage of using a map is the ability to change other configuration such as async or the api endpoint url.
+
+  ```clojure
+  (def mybot (tbot/create {:bot-token my-token}))
   ```
 
 Verify your bot instance is working by firing the [`getMe`](https://core.telegram.org/bots/api/#getme)

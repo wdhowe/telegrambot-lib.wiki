@@ -82,6 +82,15 @@ That could look something like this:
 
 See the Telegram BOT API documentation for details on [setting up a webhook](https://core.telegram.org/bots/api/#setwebhook).
 
+**Uploading a file, such as this example below, requires the content-type to be multipart.**
+
+```clojure
+;; Custom cert webhook setting example
+(set-webhook bot {:url "https://my.url.com"
+                  :certificate (clojure.java.io/file "/path/to/cert.pem")
+                  :content-type :multipart})
+```
+
 Once setup, your bot will need to listen for updates sending a POST to it.
 
 An example using [Compojure](https://github.com/weavejester/compojure):

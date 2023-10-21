@@ -31,18 +31,18 @@ The usual choices are:
 
 ## Making Asynchronous Calls
 
-Basically, you have to pass an `:async true` parameter along the bot instance to make any function end up
+Basically, you have to pass an `:async true` parameter along with the bot to make any function end up
 with firing an asynchronous request. The only difference is that the function returns immediately, with a
 regular `core.async` channel to take the response (or [error result](#error-handling)) from later on.
 
 Here's how such a call may look like:
 
 ```clojure
-;; Option 1: temporarily modify the bot instance for a particular async request
+;; Option 1: temporarily modify the bot map for a particular async request
 (tbot/send-message (assoc mybot :async true)
                    {:chat_id 280000000 :text "Drop-and-run!"})
 
-;; Option 2: use a global/shared bot instance for all asynchronous requests
+;; Option 2: use a global/shared bot map for all asynchronous requests
 (def my-async-bot (tbot/create {:async true}))
 
 (tbot/send-message my-async-bot 280000000 "Drop-and-run!")

@@ -1,7 +1,6 @@
 All of the Telegram Bot API methods are represented by functions of the `telegrambot-lib.core` namespace.
 
-Find the list of the available functions with their parameters in the
-[namespace documentation](https://cljdoc.org/d/telegrambot-lib/telegrambot-lib/CURRENT/api/telegrambot-lib.core).
+Find the list of the available functions [near the bottom of `telegrambot-lib.core`](https://github.com/wdhowe/telegrambot-lib/blob/main/src/telegrambot_lib/core.clj#L48).
 
 ## Functions Contract
 

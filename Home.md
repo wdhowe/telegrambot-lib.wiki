@@ -19,7 +19,7 @@ The following JSON mappers are currently supported:
 So, with Leiningen you'll end up with these two entries in the project dependencies:
 
 ```clojure
-[telegrambot-lib "2.3.0"]
+[telegrambot-lib "2.10.0"]
 [cheshire "5.10.1"]
 ```
 

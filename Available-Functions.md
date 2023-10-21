@@ -5,7 +5,7 @@ Find the list of the available functions with their parameters in the
 
 ## Functions Contract
 
-All library functions expect the bot instance as their first argument.
+All library functions expect a bot map as their first argument.
 
 Some functions, such as `get-me`, only take this single argument.
 

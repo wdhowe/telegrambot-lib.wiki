@@ -49,7 +49,7 @@ Pre-Reqs:
 - The library is required as indicated above, with a `tbot` alias for the `core` namespace.
   - Note: The `tbot` alias is only important for following the example code in the wiki.
 
-The Bot API auth token can be passed to the bot instance by either:
+The Bot API auth token can be passed to the bot by either:
 
 - **Environment variable** —
   The lib will look for `BOT_TOKEN` in the environment. \
@@ -80,7 +80,7 @@ or
   (def mybot (tbot/create {:bot-token my-token}))
   ```
 
-Verify your bot instance is working by firing the [`getMe`](https://core.telegram.org/bots/api/#getme)
+Verify your bot is working by firing the [`getMe`](https://core.telegram.org/bots/api/#getme)
 Bot API method call, which is now as simple as calling the `get-me` function.
 
 ```clojure

@@ -40,6 +40,20 @@ Required function parameters are named to match the Telegram Bot API method para
 Refer to the function docstrings or the [Telegram Bot API documentation](https://core.telegram.org/bots/api)
 for the exact names and a complete list of valid `optional` parameters.
 
+## Request Format
+
+All telegrambot_lib function calls format the API request to json by default.
+
+In order to specify multipart, such as when you need to upload a file, simply include `:content-type :multipart` as part of your map when calling the function.
+
+Set webhook example:
+
+```clojure
+(set-webhook bot {:url "https://my.url.com"
+                  :certificate (clojure.java.io/file "/path/to/cert.pem")
+                  :content-type :multipart})
+```
+
 ## Generic Function Call
 
 Additionally, there is a generic `call` function that may be used to send a request to any Bot API endpoint.
